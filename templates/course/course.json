@@ -10,8 +10,7 @@
     "engine": "say",
     "say": { "voice": "Yuna", "rate": 190 },
     "none": { "cps": 6.2 },
-    "elevenlabs": { "voiceId": "YOUR_VOICE_ID", "model": "eleven_multilingual_v2" },
-    "openai": { "model": "gpt-4o-mini-tts", "voice": "alloy" }
+    "elevenlabs": { "voiceId": "YOUR_VOICE_ID", "model": "eleven_multilingual_v2" }
   },
   "captionFix": { "엘엘엠": "LLM", "에이피아이": "API", "에이아이": "AI" },
   "video": { "openingDur": 4.4, "endcardDur": 5.8, "lufs": -14, "bed": true, "sfx": true },

@@ -9,7 +9,7 @@ const root = path.resolve(process.argv[2] && !process.argv[2].startsWith('--') ?
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'build', 'out', 'site', '.DS_Store']);
 const TEXT = /\.(m?js|cjs|ts|json|md|txt|html|css|py|ps1|sh|ya?ml|toml|env|example)$/i;
 const RULES = [
-  ['OpenAI-style key', /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}/],
+  ['sk- style API key', /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}/],
   ['Anthropic key', /\bsk-ant-[A-Za-z0-9_-]{20,}/],
   ['Google API key', /\bAIza[0-9A-Za-z_-]{30,}/],
   ['GitHub token', /\b(?:ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{20,}/],

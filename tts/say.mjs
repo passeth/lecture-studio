@@ -8,7 +8,7 @@ import { decodeToF32 } from '../lib/util.mjs';
 
 export const name = 'say';
 export function check() {
-  if (process.platform !== 'darwin') return 'the say adapter needs macOS (use --tts none or elevenlabs/openai)';
+  if (process.platform !== 'darwin') return 'the say adapter needs macOS (use --tts none or elevenlabs)';
   return null;
 }
 export async function synth(text, { cfg, sr }) {

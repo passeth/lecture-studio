@@ -69,7 +69,6 @@ Then tell your agent: **"follow lecture-studio/SKILL.md from stage 1"**.
 | `--tts` | needs | notes |
 |---|---|---|
 | `elevenlabs` | `ELEVENLABS_API_KEY`, your `voiceId` in course.json | natural voice + character timestamps |
-| `openai` | `OPENAI_API_KEY` | timing estimated from audio |
 | `say` | macOS | free, offline |
 | `none` | — | silent track, captions only |
 
@@ -91,7 +90,7 @@ More: [docs/agents.md](docs/agents.md)
 
 ## Limits (v0.1)
 - Slide-player UI and default labels are Korean.
-- `say` / `openai` / `none` timing is estimated from audio; ElevenLabs is exact.
+- `say` / `none` timing is estimated from audio; ElevenLabs is exact.
 - Rendering screenshots each frame in headless Chrome (~8–12 fps per process); use `--chunks` or more machines.
 - Unusual figures need a new layout (`engine/MOTION_GRAMMAR.md`).
 - Verified on macOS; Windows/Linux paths are handled in code.

@@ -80,7 +80,6 @@ $L upload my-course E01                  # 유튜브 제목·설명·챕터
 | 엔진 | 필요한 것 | 메모 |
 |---|---|---|
 | `elevenlabs` | `ELEVENLABS_API_KEY`, course.json에 내 `voiceId` | 자연스러운 음성 + 글자 타임스탬프(자막 싱크 가장 정확) |
-| `openai` | `OPENAI_API_KEY` | 타이밍은 소리에서 추정 |
 | `say` | macOS | 무료·오프라인, 전체 흐름 테스트용 |
 | `none` | — | 무음 + 자연스러운 읽기 길이, 자막만 |
 
@@ -122,7 +121,7 @@ docs/                    저작권 원칙, 운영 팁(분산 렌더·Pages 배�
 
 ## 한계 (v0.1)
 - 슬라이드 플레이어 UI 문구와 기본 라벨은 한국어예요.
-- say·OpenAI·none 은 글자 타이밍을 소리에서 추정해요(자막이 어절 단위로 정확하진 않음). ElevenLabs는 정확.
+- say·none 은 글자 타이밍을 소리에서 추정해요(자막이 어절 단위로 정확하진 않음). ElevenLabs는 정확.
 - 렌더는 헤드리스 Chrome 프레임 캡처라 Chrome 하나당 초당 8~12프레임. 긴 시리즈는 `--chunks`나 여러 컴퓨터로.
 - 레이아웃 12종 밖의 특별한 도식은 새 레이아웃이 필요해요([MOTION_GRAMMAR.md](engine/MOTION_GRAMMAR.md)).
 - 실제 실행 검증은 macOS에서 했어요(윈도우·리눅스 경로는 코드로 처리).

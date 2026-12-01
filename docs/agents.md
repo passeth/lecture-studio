@@ -10,7 +10,7 @@ lecture-studio는 특정 에이전트 플랫폼에 묶여 있지 않아요. 지�
 
 ## Codex (CLI / IDE)
 - 작업 폴더 루트에 `AGENTS.md` 를 두고 한 줄: "영상·슬라이드 작업은 `lecture-studio/SKILL.md` 를 따른다." Codex는 AGENTS.md를 먼저 읽는다.
-- 샌드박스에서 네트워크가 막혀 있으면 TTS(ElevenLabs/OpenAI)와 Gemini는 실패한다 → `--tts say` 또는 `none` 으로 먼저 끝까지 만들고, 음성만 네트워크가 되는 환경에서 다시.
+- 샌드박스에서 네트워크가 막혀 있으면 TTS(ElevenLabs)와 Gemini는 실패한다 → `--tts say` 또는 `none` 으로 먼저 끝까지 만들고, 음성만 네트워크가 되는 환경에서 다시.
 - Chrome 실행이 막힌 샌드박스라면 `CHROME_PATH` 를 지정하거나 렌더만 로컬 터미널에서.
 
 ## Antigravity (agy) 등 IDE 에이전트
@@ -20,6 +20,6 @@ lecture-studio는 특정 에이전트 플랫폼에 묶여 있지 않아요. 지�
 ## 공통 팁
 - **단계 끝마다 확인 기준**(SKILL.md 표)을 체크하게 한다. 특히 3·4단계 뒤에 `script` 명령으로 형식을 검사하고, 5단계 전에 `stills` 를 보게 한다.
 - 원고·명세를 고칠 때는 해당 장면만 고치게 한다. TTS는 바뀐 장면만 다시 합성되므로 비용이 늘지 않는다.
-- 비밀값은 환경변수로만 준다(`ELEVENLABS_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`). 에이전트에게 키를 파일로 쓰게 하지 않는다. 공개 전 `node tools/check_public.mjs <폴더>` 로 키·개인 경로가 없는지 확인.
+- 비밀값은 환경변수로만 준다(`ELEVENLABS_API_KEY`, `GEMINI_API_KEY`). 에이전트에게 키를 파일로 쓰게 하지 않는다. 공개 전 `node tools/check_public.mjs <폴더>` 로 키·개인 경로가 없는지 확인.
 - 여러 컴퓨터가 있다면: TTS·원고는 한 에이전트, 렌더는 다른 컴퓨터 에이전트에게 `render-job` 만 시킨다(docs/operations.md).
 - 에이전트가 사실을 지어내지 않게: "digest와 원본 범위 밖의 사실은 쓰지 말 것, 의심 수치는 '강의에서 말한 수치'로" — SESSION_SPEC에 이미 들어 있다.

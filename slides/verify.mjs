@@ -11,14 +11,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function verifySlides(course, ep, opt = {}) {
   const port = Number(opt.port || 8000 + Math.floor(Math.random() * 900));
-  const server = await serve(path.join(course.dir, 'site'), port, { quiet: true });
+  // --url https://host/path/ checks a deployed site instead of a local server
+  const base = opt.url ? String(opt.url).replace(/\/?$/, '/') : `http://localhost:${port}/`;
+  const server = opt.url ? null : await serve(path.join(course.dir, 'site'), port, { quiet: true });
   const out = ensureDir(path.join(ep.build, 'verify'));
   const cues = readJSON(path.join(ep.build, 'cues.json'));
   const checks = [];
   const check = (name, ok, detail = '') => { checks.push({ name, ok: !!ok, detail }); log(`  ${ok ? '✓' : '✗'} ${name}${detail ? ` — ${detail}` : ''}`); };
   const br = await launchChrome();
   try {
-    const url = `http://localhost:${port}/${ep.lid}/`;
+    const url = `${base}${ep.lid}/`;
     const page = await br.newPage(1440, 900);
     await page.goto(url);
     await sleep(800);
@@ -109,7 +111,7 @@ export async function verifySlides(course, ep, opt = {}) {
     fs.writeFileSync(path.join(out, '9_phone_landscape.png'), await phone.shot());
   } finally {
     await br.close();
-    server.close();
+    if (server) server.close();
   }
   const pass = checks.every(c => c.ok);
   writeJSON(path.join(out, 'verify.json'), { session: ep.id, pass, checks }, 2);

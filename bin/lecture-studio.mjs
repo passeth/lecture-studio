@@ -21,6 +21,7 @@ usage: node bin/lecture-studio.mjs <command> [args] [options]
   site <course>                    rebuild site/index.html + site/_shared/curriculum.js
   serve <course> [--port 8080]     static server for site/ (open http://localhost:8080/)
   verify-slides <course> <EP>      headless check of the slide page (scenes, audio, panels, quiz grading)
+      --url https://…/            check a deployed copy instead of a local server
   upload <course> <EP...>          YouTube title / description / chapters → out/upload_<EP>.txt
   pack <course> <EP>               zip a render job for another computer (see docs/operations.md)
   render-job <job.tgz> [--chunks N] render a packed job here and write <EP>_render.tgz next to it

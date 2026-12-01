@@ -49,6 +49,17 @@ $L build my-course E07 --from audio      # 오디오 → mux → QA → 슬라�
 - `site/` 폴더 전체가 정적 사이트다. GitHub Pages, Netlify, Cloudflare Pages, S3 어디든 그대로 올린다(서버 코드 없음).
 - 영상은 유튜브에: `upload` 명령이 제목·설명·챕터 텍스트를 만든다. 노트 frontmatter `video:` 에 유튜브 주소를 적고 `slides` 를 다시 돌리면 슬라이드 아래 패널이 유튜브 임베드로 바뀐다(로컬 mp4 대신).
 - 사이트 용량을 줄이려면 `course.json → slides.embedVideo: false`.
+- 영상 파일을 사이트에 넣지 않고 외부 주소로 보여 주려면 `course.json → slides.videoUrl` (예: 릴리스 첨부 mp4, `{id}` 는 편 id로 바뀜). 유튜브 주소는 노트 `video:` 쪽이 우선.
+
+### GitHub Pages로 데모 공개 (이 저장소의 데모가 이렇게 올라가 있어요)
+```bash
+node bin/lecture-studio.mjs build my-course E01 --tts elevenlabs        # site/ 생성
+node bin/lecture-studio.mjs verify-slides my-course E01                 # 로컬 점검
+cd my-course/site && git init -b gh-pages && touch .nojekyll && git add -A && git commit -m "deploy"
+git push -f https://github.com/<you>/<repo>.git gh-pages                # 저장소 Settings → Pages → gh-pages / (root)
+node bin/lecture-studio.mjs verify-slides my-course E01 --url https://<you>.github.io/<repo>/   # 배포본 점검
+```
+`site/` 는 상대 경로만 써서 하위 경로(`/<repo>/`)에서도 그대로 동작해요.
 
 ## 문제 해결 · Troubleshooting
 | 증상 | 확인 |

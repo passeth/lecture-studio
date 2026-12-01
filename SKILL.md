@@ -76,7 +76,7 @@ $L verify-slides <course> <ID>    # 시작·장면 음성·다음/이전·노트
 
 ### 8. 공개 · Publish
 - `$L upload <course> <ID…>` → `out/upload_<ID>.txt` (제목, 설명, 챕터, 다룬 것, 원본 링크, 해시태그). AI 음성·그림이면 "합성 콘텐츠" 표시.
-- `site/` 를 정적 호스팅(GitHub Pages 등)에 올린다. 영상을 올린 뒤 노트에 `video:` 를 적고 `slides` 를 다시 돌리면 유튜브로 바뀐다.
+- `site/` 를 정적 호스팅(GitHub Pages 등)에 올린다(`docs/operations.md`). 배포본도 `verify-slides <course> <ID> --url <주소>` 로 점검. 영상을 올린 뒤 노트에 `video:` 를 적고 `slides` 를 다시 돌리면 유튜브로 바뀐다.
 - 공개 전: `node $LS/tools/check_public.mjs <course>` — API 키, 개인 절대경로, 음성 id 0건. `source/`·`digest/` 는 올리지 않는다.
 
 ## 명령 요약 · Command summary

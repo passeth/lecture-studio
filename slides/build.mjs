@@ -19,7 +19,7 @@ export function loadThemes() {
 
 const ytId = url => (String(url || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/) || [])[1] || '';
 
-export function studyData(course, ep, episode, cues, hasVideo) {
+export function studyData(course, ep, episode, cues, videoSrc = '') {
   const cfg = course.cfg;
   const note = ep.note ? parseNote(fs.readFileSync(ep.note, 'utf8')) : null;
   if (!note) warn(`${ep.id}: no session note (sessions/${ep.id}-*.md) — the notes/quiz tabs will be thin`);
@@ -41,7 +41,7 @@ export function studyData(course, ep, episode, cues, hasVideo) {
     notePath: '',
     youtubeUrl: yid ? yurl : '',
     youtubeId: yid,
-    videoSrc: hasVideo ? './video.mp4' : '',
+    videoSrc,
     goals: note && note.goals.length ? note.goals : [episode.subtitle || episode.title].filter(Boolean),
     summaryCards: cards,
     practice: note ? note.practice : null,
@@ -219,12 +219,14 @@ export function buildSlides(course, ep) {
     }),
   };
   fs.writeFileSync(path.join(assets, 'slide_config.js'), `window.SLIDE_CONFIG=${JSON.stringify(slideCfg)};\n`);
-  const hasVideo = cfg.slides.embedVideo !== false && exists(ep.out);
+  // video tab: an external URL (slides.videoUrl, "{id}" → episode id) wins; else copy out/<id>.mp4 when embedVideo
+  const extUrl = cfg.slides.videoUrl ? String(cfg.slides.videoUrl).replaceAll('{id}', ep.lid) : '';
+  const hasVideo = !extUrl && cfg.slides.embedVideo !== false && exists(ep.out);
   if (hasVideo) fs.copyFileSync(ep.out, path.join(dest, 'video.mp4'));
-  const study = studyData(course, ep, episode, cues, hasVideo);
+  const study = studyData(course, ep, episode, cues, extUrl || (hasVideo ? './video.mp4' : ''));
   fs.writeFileSync(path.join(assets, 'study_data.js'), `window.STUDY_DATA=${JSON.stringify(study)};\n`);
   fs.writeFileSync(path.join(dest, 'index.html'), pageHtml(course, ep, episode, S.length, { video: !!(study.youtubeId || study.videoSrc), quiz: study.quiz.length > 0 }));
-  log(`[slides] ${ep.id} → ${path.relative(course.dir, dest)}/ (${S.length} scenes, quiz ${study.quiz.length}, video ${study.youtubeId ? 'youtube' : hasVideo ? 'local mp4' : 'none'})`);
+  log(`[slides] ${ep.id} → ${path.relative(course.dir, dest)}/ (${S.length} scenes, quiz ${study.quiz.length}, video ${study.youtubeId ? 'youtube' : extUrl ? 'external url' : hasVideo ? 'local mp4' : 'none'})`);
   buildSite(course);
 }
 

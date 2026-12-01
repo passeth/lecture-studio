@@ -1,0 +1,196 @@
+/* Hello Agent 스터디 · H01 visual spec (9 scenes). Layout reference: engine/LAYOUTS.md
+   kw = a word from the narration (spoken form) — the element appears when that word is spoken. */
+window.LECTURE_SPEC = {
+  session: 'H01',
+  title: '에이전트 루프란 무엇인가',
+  subtitle: '생각하고, 행동하고, 관찰하고, 다시 생각한다',
+  oneLine: '에이전트는 LLM에 도구와 반복, 그리고 멈춤 조건을 붙인 루프다',
+  openingSay: '루프 한 바퀴, 같이 돌아봐요!',
+  endcardSay: '다음은 도구 설명하기!',
+  footnote: 'lecture-studio 예제 · 새로 쓴 설명 영상 (원작 강의 없음)',
+  openingHighlights: [
+    '01 · 루프의 네 박자: 생각 → 행동 → 관찰 → 판단',
+    '02 · 회의실 예시와 멈춤 조건 세 가지',
+    '03 · 코드로 보면 열 줄',
+  ],
+  scenes: [
+    {
+      id: 'L01', short: '챗봇 vs 에이전트', room: 'ice', layout: 'bubbles_checklist',
+      heading: '챗봇과 에이전트는 뭐가 다를까',
+      sub: '한 번 답하고 끝나는가, 일이 끝날 때까지 움직이는가',
+      bubbles: [
+        { who: '챗봇', text: '한 번 묻고, 한 번 답한다', kw: '챗봇에게' },
+        { who: '에이전트', text: '일을 맡기면 끝날 때까지 움직인다', kw: '맡기면' },
+        { who: '오늘의 질문', text: '그 차이를 만드는 구조 하나', kw: '구조' },
+      ],
+      listTitle: '오늘 볼 것',
+      checklist: [
+        { text: '루프의 네 박자', done: false, at: 0.42 },
+        { text: '회의실 잡기 예시', done: false, at: 0.56 },
+        { text: '멈춤 조건 세 가지', done: false, at: 0.70 },
+      ],
+      dot: [
+        { at: 0.04, x: 880, y: 786, action: 'roll_in', fromDx: -240, expr: 'happy' },
+        { at: 0.40, x: 880, y: 786, action: 'point', angle: -150, expr: 'thinking', say: '뭐가 다를까?' },
+        { at: 0.78, x: 1756, y: 786, action: 'nod', expr: 'wink' },
+      ],
+    },
+    {
+      id: 'L02', short: '한 번 vs 끝까지', room: 'forest', layout: 'bridge_compare',
+      heading: '한 번 답하기와 끝날 때까지 하기',
+      sub: '같은 모델이어도 반복이 있느냐 없느냐가 둘을 가른다',
+      left: { k: 'CHATBOT', title: '챗봇', at: 0.04, items: ['질문이 들어온다', '답을 한 번 만든다', { text: '멈춘다', alert: true }] },
+      right: { k: 'AGENT', title: '에이전트', at: 0.36, items: ['다음 행동을 고른다', '결과를 본다', '다시 고른다 ↻'] },
+      bridge: { k: 'SAME LLM', text: '같은 LLM,\n다른 구조' },
+      bottomBar: '반복이 있느냐 없느냐 — 그것이 에이전트를 만든다',
+      dot: [
+        { at: 0.05, x: 960, y: 800, action: 'bounce_in', expr: 'happy' },
+        { at: 0.60, x: 960, y: 800, action: 'point', angle: -90, expr: 'focused', say: '차이는 반복!' },
+      ],
+    },
+    {
+      id: 'L03', short: '루프의 네 박자', room: 'mint', layout: 'loop_cycle',
+      heading: '에이전트 루프의 네 박자',
+      sub: '생각 → 행동 → 관찰 → 판단, 끝날 때까지 다시',
+      centerK: 'AGENT LOOP', centerTitle: '끝날 때까지 ↻',
+      nodes: [
+        { k: '01 THINK', title: '생각', desc: '남은 것을 따진다', kw: '생각합니다' },
+        { k: '02 ACT', title: '행동', desc: '도구 하나를 실행', kw: '행동이에요' },
+        { k: '03 OBSERVE', title: '관찰', desc: '돌아온 결과를 읽는다', kw: '관찰합니다' },
+        { k: '04 CHECK', title: '판단', desc: '끝났나? 아니면 다시', kw: '판단해요' },
+      ],
+      notes: [
+        { k: 'THINK', title: '무엇이 남았나', desc: '목표와 지금 상태의 차이를 본다', kw: '남았는지' },
+        { k: 'CHECK', title: '끝났나?', desc: '아니면 첫 박자로 돌아간다', kw: '마지막으로' },
+      ],
+      dot: [
+        { at: 0.06, x: 560, y: 800, action: 'roll_in', expr: 'happy' },
+        { at: 0.35, x: 940, y: 520, action: 'point', angle: 180, expr: 'focused' },
+        { at: 0.80, x: 980, y: 800, action: 'nod', expr: 'proud', say: '네 박자 반복!' },
+      ],
+    },
+    {
+      id: 'L04', short: '예시: 회의실 잡기', room: 'deep', layout: 'trace',
+      heading: '예시: 내일 오후 회의실 잡기',
+      sub: '도구를 부르고, 결과를 보고, 막히면 다른 길로',
+      tag: '새로 만든 예시',
+      sideCard: { k: 'REQUEST', title: '내일 오후 · 4명 · 회의실', body: '사용자의 요청은 한 줄.\n에이전트는 끝날 때까지\n도구를 번갈아 부른다.' },
+      steps: [
+        { type: 'thought', text: '빈 시간부터 찾자', kw: '먼저' },
+        { type: 'action', text: 'calendar.free("내일 오후")', kw: '달력' },
+        { type: 'obs', text: '15:00–16:00 비어 있음', kw: '시가' },
+        { type: 'action', text: 'room.book("A실", "15:00")', kw: '예약' },
+        { type: 'warn', lbl: '관찰', text: 'A실은 이미 예약됨', kw: '찼다는' },
+        { type: 'action', text: 'room.book("B실", "15:00")', kw: '다른' },
+        { type: 'done', text: 'B실 예약 확인 → 끝', kw: '성공을' },
+      ],
+      dot: [
+        { at: 0.05, x: 480, y: 800, action: 'bounce_in', expr: 'excited' },
+        { at: 0.62, x: 480, y: 800, action: 'shake', expr: 'worried', say: '이미 찼네…' },
+        { at: 0.86, x: 480, y: 800, action: 'nod', expr: 'proud', say: '다른 방으로!' },
+      ],
+    },
+    {
+      id: 'L05', short: '도구는 손과 눈', room: 'sky', layout: 'router_hub',
+      heading: '도구는 에이전트의 손과 눈',
+      sub: '모델은 글만 다루지만, 도구를 붙이면 세상을 만진다',
+      hub: { k: 'MODEL', title: 'LLM', desc: '읽고 쓰고 고른다' },
+      left: [
+        { k: 'GOAL', title: '목표', desc: '회의실 잡기', kw: '손과' },
+        { k: 'MEMORY', title: '대화 기록', desc: '지금까지의 행동 · 결과', kw: '글만' },
+      ],
+      right: [
+        { k: 'TOOL', title: '검색', desc: 'search(query)', kw: '검색하고' },
+        { k: 'TOOL', title: '계산', desc: 'calc(expression)', kw: '계산하고' },
+        { k: 'TOOL', title: '파일 편집', desc: 'edit(path, patch)', kw: '파일을' },
+      ],
+      bottomBar: '도구마다 이름 · 설명 · 받을 값을 분명히 → 모델이 알맞은 도구를 고른다',
+      dot: [
+        { at: 0.05, x: 960, y: 820, action: 'roll_in', expr: 'happy' },
+        { at: 0.45, x: 1300, y: 820, action: 'jump', expr: 'excited' },
+        { at: 0.74, x: 600, y: 760, action: 'underline', ux0: 300, ux1: 1620, uy0: 840, expr: 'focused' },
+      ],
+    },
+    {
+      id: 'L06', short: '쌓이는 기록', room: 'teal', layout: 'chart',
+      heading: '한 바퀴마다 쌓이는 것',
+      sub: '루프를 돌수록 대화 기록이 길어진다',
+      chart: {
+        type: 'bars', title: '바퀴마다 다시 읽는 대화 기록 (토큰)', source: '설명용 예시 수치',
+        items: [
+          { label: '1번째', value: 1000, kw: '첫' },
+          { label: '2번째', value: 1900, at: 0.42 },
+          { label: '3번째', value: 2900, at: 0.48 },
+          { label: '4번째', value: 3900, kw: '번째', alert: true },
+        ],
+      },
+      notes: [
+        { k: 'COST', title: '느려지고 비싸진다', desc: '매 바퀴 전체 기록을 다시 읽기 때문', kw: '느려지고' },
+        { k: 'FIX', title: '요약하거나 덜어 낸다', desc: '오래 도는 에이전트의 기본기', kw: '요약하거나' },
+      ],
+      dot: [
+        { at: 0.06, x: 1500, y: 800, action: 'bounce_in', expr: 'neutral' },
+        { at: 0.50, x: 1500, y: 800, action: 'point', angle: -160, expr: 'surprised', say: '사천 토큰!' },
+      ],
+    },
+    {
+      id: 'L07', short: '멈춤 조건', room: 'sage', layout: 'cards_grid',
+      heading: '언제 멈추나: 멈춤 조건 세 가지',
+      sub: '멈출 때를 정하지 않은 루프는 끝나지 않는다',
+      cards: [
+        { k: '01', title: '목표 달성', body: '끝났다고 판단하면\n멈춘다', kw: '첫째' },
+        { k: '02', title: '횟수 · 예산 소진', body: '정해 둔 한도를\n다 쓰면 멈춘다', kw: '둘째' },
+        { k: '03', title: '사람 확인', body: '결제 · 삭제처럼 되돌리기 어려운 일\n→ 멈추고 묻는다', alert: true, stamp: 'ASK HUMAN', kw: '셋째' },
+      ],
+      bottomBar: '좋은 에이전트는 멈출 때를 처음부터 정해 둔다',
+      dot: [
+        { at: 0.05, x: 360, y: 810, action: 'roll_in', expr: 'happy' },
+        { at: 0.70, x: 1500, y: 810, action: 'jump', expr: 'focused', say: '여기선 꼭 묻기!' },
+      ],
+    },
+    {
+      id: 'L08', short: '코드로 보면', room: 'ocean', layout: 'code_steps',
+      heading: '코드로 보면 열 줄',
+      sub: '반복문 · 모델 호출 · 도구 실행 · 빠져나가기',
+      codeHeader: 'agent_loop.py · 의사 코드',
+      codeBadge: 'PSEUDO',
+      lines: [
+        { text: 'history = [goal]', at: 0.02 },
+        { text: 'for step in range(MAX_STEPS):', hi: true, kw: '반복문' },
+        { text: '    reply = llm(history, tools)', kw: '모델을' },
+        { text: '    if reply.tool_call:', kw: '고르면' },
+        { text: '        result = run_tool(reply.tool_call)', kw: '실행해서' },
+        { text: '        history += [reply, result]', kw: '기록에' },
+        { text: '    else:', kw: '고르지' },
+        { text: '        return reply.text   # 답 → 끝', hi: true, kw: '빠져나옵니다' },
+        { text: 'ask_human("한도를 넘었어요")', alert: true, at: 0.92 },
+      ],
+      pins: [
+        { k: 'LOOP', title: '반복', desc: 'MAX_STEPS = 멈춤 조건 ②', kw: '반복문' },
+        { k: 'ACT', title: '도구 실행 → 기록', desc: '관찰이 다음 생각의 재료', kw: '실행해서' },
+        { k: 'EXIT', title: '답이면 종료', desc: '멈춤 조건 ①', kw: '빠져나옵니다' },
+      ],
+      dot: [
+        { at: 0.05, x: 1460, y: 820, action: 'bounce_in', expr: 'happy' },
+        { at: 0.40, x: 1460, y: 820, action: 'point', angle: 180, expr: 'focused' },
+      ],
+    },
+    {
+      id: 'L09', short: '정리', room: 'deep', layout: 'hero_quote',
+      heading: '정리: 에이전트는 루프다',
+      eyebrow: 'ONE LINE',
+      quote: '에이전트 = LLM + 도구 + 반복 + 멈춤 조건',
+      quoteSize: 50,
+      twist: '다음: 도구 설명하기', twistKw: '다음',
+      rows: [
+        { k: '01', text: '생각 → 행동 → 관찰 → 다시 생각', kw: '생각하고' },
+        { k: '02', text: '멈출 때를 처음부터 정해 둔다', kw: '멈출지를' },
+        { k: '03', text: '다음 편: 도구를 어떻게 설명할까', kw: '다음' },
+      ],
+      dot: [
+        { at: 0.05, x: 1700, y: 820, action: 'roll_in', expr: 'happy' },
+        { at: 0.60, x: 1700, y: 820, action: 'nod', expr: 'wink', say: '루프, 기억해요!' },
+      ],
+    },
+  ],
+};

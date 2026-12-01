@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello Agent 한국어 스터디</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --acc: #0D9488; --deep: #0B2E4E; --mint: #7BE0C3; --paper: #F1F6F5; --ink: #10202C; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  header { background: var(--deep); color: #fff; padding: 40px 20px 32px; }
+  header .in, main { max-width: 860px; margin: 0 auto; }
+  header h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 40px); letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--mint); font-weight: 600; }
+  main { padding: 16px 16px 60px; }
+  .lec { background: #fff; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+  .lec h2 { font-size: 19px; margin: 4px 0 10px; }
+  .lec h2 small { color: #667; font-weight: 600; font-size: 13px; margin-left: 6px; }
+  .tag { display: inline-block; background: var(--deep); color: #fff; border-radius: 8px; padding: 2px 8px; font-size: 13px; vertical-align: 2px; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li { padding: 10px 4px; border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  li a { color: inherit; text-decoration: none; flex: 1; } li a:hover { color: var(--acc); }
+  li b { color: var(--acc); margin-right: 6px; } li.pending { color: #8a8f98; } li.pending b { color: inherit; }
+  .dur { font-size: 13px; color: #667; font-variant-numeric: tabular-nums; }
+  .done:not(:empty) { font-size: 12px; background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--acc); padding: 1px 8px; border-radius: 99px; font-weight: 700; }
+  footer { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; font-size: 13px; color: #667; }
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Hello Agent 한국어 스터디</h1><p>Hello Agent 한국어 스터디 — 커리큘럼</p></div></header>
+<main>
+    <section class="lec">
+      <h2><span class="tag">L01</span> 에이전트 기초 <small>1주차</small></h2>
+      <ol><li><a href="./h01/"><b>H01</b> 에이전트 루프란 무엇인가</a> <span class="dur">2:52</span> <span class="done" data-id="H01"></span></li><li class="pending"><b>H02</b> 도구를 잘 설명하는 법 <span class="dur">준비 중</span></li></ol>
+    </section></main>
+<footer>lecture-studio 예제 · 새로 쓴 짧은 설명 영상 (원작 강의 없음) · 원본: <a href="https://github.com/passeth/lecture-studio">lecture-studio</a> · made with lecture-studio</footer>
+<script>
+  try { const done = new Set(JSON.parse(localStorage.getItem("hello_agent_completed_v1") || '[]'));
+    document.querySelectorAll('.done').forEach(el => { if (done.has(el.dataset.id)) el.textContent = '완료'; }); } catch (e) {}
+</script>
+</body>
+</html>

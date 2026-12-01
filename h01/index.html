@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>H01 · 에이전트 루프란 무엇인가 — Hello Agent 한국어 스터디</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<script>(function(l){if(l.protocol!=='file:'&&!/\/$|\.html$/.test(l.pathname))l.replace(l.pathname+'/'+l.search+l.hash)})(location)</script>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./assets/stage.css">
+<link rel="stylesheet" href="./assets/slide_player.css">
+<link rel="stylesheet" href="./assets/study_panels.css">
+<link rel="stylesheet" href="./assets/lecture_nav.css">
+<link rel="stylesheet" href="./assets/theme.css">
+</head>
+<body>
+<div id="app-main">
+  <main id="slide-viewport" aria-label="에이전트 루프란 무엇인가 슬라이드 무대">
+    <div id="stage-frame">
+      <div id="stage" data-composition-id="main" data-width="1920" data-height="1080">
+        <div id="hud"><div id="hud-left" class="hud-left"></div><div id="hud-pill" class="hud-pill"></div></div>
+        <div class="hud-prog"><div id="hud-prog-fill"></div></div>
+        <div id="caps"></div>
+        <div id="grain"></div>
+      </div>
+      <div id="cover-overlay" role="dialog" aria-label="강의 시작">
+        <div class="cover-cta-box">
+          <button id="btn-start" type="button"><span aria-hidden="true">▶</span><span>시작하기</span></button>
+          <div class="cover-hint">소리 켜짐 · 총 9장면 · →/← 또는 스와이프로 넘기기</div>
+        </div>
+      </div>
+      <div id="stage-toast" aria-hidden="true"></div>
+    </div>
+  </main>
+  <nav id="slide-dock" aria-label="슬라이드 재생 컨트롤">
+    <div class="dock-prog-track" aria-hidden="true"><div id="dock-prog-fill"></div></div>
+    <div class="dock-inner">
+      <div class="dock-top">
+        <div class="dock-scene-info"><span id="dock-count" class="dock-count">표지</span><span id="dock-title">에이전트 루프란 무엇인가</span></div>
+        <div id="dock-dots" role="group" aria-label="장면 이동"></div>
+        <div id="dock-status" aria-live="polite">시작을 눌러 재생하세요</div>
+      </div>
+      <div class="dock-controls">
+        <div class="dock-group dock-group-left">
+          <button id="btn-prev" class="sp-btn" type="button" aria-label="이전 장면" disabled><span class="btn-ico" aria-hidden="true">←</span><span class="btn-lbl-ov-hide">이전</span></button>
+          <button id="btn-play" class="sp-btn" type="button" aria-label="재생" disabled><span class="btn-ico" aria-hidden="true">▶</span><span class="btn-lbl-sm-hide btn-lbl-ov-hide">재생</span></button>
+          <button id="btn-replay" class="sp-btn" type="button" aria-label="다시 듣기" disabled><span class="btn-ico" aria-hidden="true">↻</span><span class="btn-lbl-ov-hide">다시 듣기</span></button>
+          <button id="btn-next" class="sp-btn is-primary" type="button" aria-label="다음 장면"><span class="btn-lbl-ov-hide">다음</span><span class="btn-ico" aria-hidden="true">→</span></button>
+        </div>
+        <div class="dock-group dock-group-right">
+          <button id="btn-auto" class="sp-btn" type="button" aria-pressed="false" aria-label="자동 넘김"><span class="btn-ico" aria-hidden="true">⏩</span><span class="btn-lbl-ov-hide">자동 넘김</span></button>
+          <button id="btn-mute" class="sp-btn" type="button" aria-pressed="false" aria-label="음소거"><span class="btn-ico" aria-hidden="true">🔊</span><span class="btn-lbl-sm-hide btn-lbl-ov-hide">소리</span></button>
+          <button id="btn-caps" class="sp-btn" type="button" aria-pressed="true" aria-label="자막"><span class="btn-ico" aria-hidden="true">CC</span><span class="btn-lbl-sm-hide btn-lbl-ov-hide">자막</span></button>
+          <button id="btn-study" class="sp-btn" type="button" aria-pressed="false" aria-controls="study-sheet" aria-label="자료 열기" title="노트·영상·확인 문제"><span class="btn-ico" aria-hidden="true">📄</span><span class="btn-lbl-sm-hide btn-lbl-ov-hide">자료</span></button>
+          <button id="btn-toc" class="sp-btn" type="button" aria-pressed="false" aria-controls="toc-drawer" aria-label="목록 열기" title="장면·강의 목록"><span class="btn-ico" aria-hidden="true">≡</span><span class="btn-lbl-sm-hide btn-lbl-ov-hide">목록</span></button>
+          <button id="btn-fs" class="sp-btn" type="button" aria-pressed="false" aria-label="전체 화면" hidden><span class="btn-ico" aria-hidden="true">⛶</span></button>
+          <span class="dock-unofficial">lecture-studio 예제 · 새로 쓴 짧은 설명 영상 (원작 강의 없음)</span>
+        </div>
+      </div>
+    </div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+  </nav>
+</div>
+
+<section id="study-sheet" role="region" aria-label="학습 자료" aria-hidden="true">
+  <div class="panel-hdr">
+    <div class="panel-hdr-title"><span class="panel-dot" aria-hidden="true"></span><span>H01 · 에이전트 루프란 무엇인가</span></div>
+    <div class="panel-hdr-actions">
+      <button id="btn-sheet-size" class="panel-icon-btn" type="button" aria-pressed="false">전체 보기</button>
+      <button id="btn-sheet-close" class="panel-icon-btn" type="button" aria-label="닫기">닫기 ✕</button>
+    </div>
+  </div>
+  <div class="study-tabs" role="tablist" aria-label="자료 탭">
+    <button class="study-tab" type="button" role="tab" data-tab="video" aria-selected="true">영상</button>
+    <button class="study-tab" type="button" role="tab" data-tab="notes" aria-selected="false">노트</button>
+    <button class="study-tab" type="button" role="tab" data-tab="quiz" aria-selected="false">확인 문제</button>
+    <button class="study-tab" type="button" role="tab" data-tab="sources" aria-selected="false">출처</button>
+  </div>
+  <div id="study-body" class="study-body" role="tabpanel"></div>
+</section>
+
+<div id="panel-backdrop" aria-hidden="true"></div>
+<aside id="toc-drawer" role="complementary" aria-label="목록" aria-hidden="true">
+  <div class="panel-hdr">
+    <div class="panel-hdr-title"><span class="panel-dot" aria-hidden="true"></span><span>목록 · H01</span></div>
+    <div class="panel-hdr-actions">
+      <span id="toc-prog-pill" class="panel-pill">9장면</span>
+      <button id="btn-toc-close" class="panel-icon-btn" type="button" aria-label="닫기">닫기 ✕</button>
+    </div>
+  </div>
+  <div class="toc-body">
+    <div>
+      <div class="toc-sec-label"><span>이 영상의 장면</span><span>9장면</span></div>
+      <div id="toc-scenes-list" class="toc-scenes-list"></div>
+    </div>
+    <div><div class="toc-sec-label"><span>전체 강의</span><span></span></div><div id="toc-courses-list" class="toc-courses"></div></div>
+  </div>
+</aside>
+
+<script>window.ART_BASE = './art/';</script>
+<script src="./assets/cues.js"></script>
+<script src="./assets/themes.js"></script>
+<script src="./assets/stage_kit.js"></script>
+<script src="./assets/spec.js"></script>
+<script src="./assets/lecture_engine.js"></script>
+<script src="./assets/slide_config.js"></script>
+<script src="../_shared/curriculum.js"></script>
+<script src="./assets/study_data.js"></script>
+<script src="./assets/slide_player.js"></script>
+<script src="./assets/study_panels.js"></script>
+<script src="./assets/lecture_nav.js"></script>
+</body>
+</html>

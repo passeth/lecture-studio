@@ -1,0 +1,9 @@
+/* generated from engine/themes.js (bluegreen) */
+body {
+  --sp-acc: #0D9488;
+  --sp-pink: #7BE0C3;
+  --sp-dock: #0B2E4E;
+  --sp-surface: color-mix(in srgb, #0B2E4E 84%, #ffffff);
+  --sp-surface-hi: color-mix(in srgb, #0B2E4E 74%, #ffffff);
+  --cobalt: #0B2E4E;
+}

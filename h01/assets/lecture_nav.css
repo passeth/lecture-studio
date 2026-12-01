@@ -1,0 +1,409 @@
+/* lecture-studio — lecture navigation layer styles (pairs with lecture_nav.js). */
+
+/* ---------- 위쪽 위치 막대 (데스크톱·세로: 무대 위에 고정, 무대를 가리지 않음) ---------- */
+#lecture-bar {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 225;
+  background: var(--sp-dock, #1C1A1B);
+  border-bottom: 1px solid var(--sp-border, rgba(244, 239, 232, 0.13));
+  color: var(--sp-text, #F4EFE8);
+  font-family: var(--f-ko);
+  padding: calc(6px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 0 calc(12px + env(safe-area-inset-left, 0px));
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.ln-row {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.ln-nav {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sp-border, rgba(244, 239, 232, 0.13));
+  background: var(--sp-surface, #282526);
+  color: var(--sp-text, #F4EFE8);
+  text-decoration: none;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.18s ease;
+}
+.ln-nav:hover { background: var(--sp-surface-hi, #343032); border-color: rgba(244, 239, 232, 0.3); }
+.ln-nav:focus-visible { outline: 2.5px solid var(--sp-acc, #0D9488); outline-offset: 2px; }
+.ln-nav.is-disabled { opacity: 0.38; cursor: default; }
+.ln-next { border-color: rgba(13, 148, 136, 0.55); }
+.ln-next .ln-arrow { color: var(--sp-acc, #0D9488); }
+
+.ln-arrow { font-size: 22px; line-height: 1; font-weight: 700; }
+
+.ln-nav-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.ln-nav-txt small { font-size: 10.5px; font-weight: 600; color: var(--sp-muted, #A9A29C); white-space: nowrap; }
+.ln-nav-txt b { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+.ln-next .ln-nav-txt { text-align: right; align-items: flex-end; }
+
+#lecture-bar kbd, #lecture-end kbd {
+  font-family: var(--f-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 239, 232, 0.22);
+  color: var(--sp-muted, #A9A29C);
+  margin-left: 2px;
+}
+
+#lecture-bar.is-next-ready .ln-next {
+  background: var(--sp-acc, #0D9488);
+  border-color: var(--sp-acc, #0D9488);
+  animation: lnPulse 1.4s ease-in-out infinite;
+}
+#lecture-bar.is-next-ready .ln-next .ln-arrow,
+#lecture-bar.is-next-ready .ln-next small,
+#lecture-bar.is-next-ready .ln-next kbd { color: #DDF6EE; border-color: rgba(221, 246, 238, 0.4); }
+
+@keyframes lnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(13, 148, 136, 0); }
+}
+
+/* 가운데: 코스 · 세션 · 장면 (누르면 강의 목록) */
+.ln-where {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ln-where:hover { background: rgba(244, 239, 232, 0.06); }
+
+.ln-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+.ln-course { font-size: 11.5px; color: var(--sp-muted, #A9A29C); }
+.ln-sess { font-size: 13.5px; font-weight: 800; }
+.ln-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ln-count { flex-shrink: 0; font-weight: 700; color: var(--sp-pink, #FFABC8); }
+.ln-course .ln-count { color: var(--sp-muted, #A9A29C); }
+.ln-scene {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.16);
+  border: 1px solid rgba(255, 171, 200, 0.25);
+  color: var(--sp-pink, #FFABC8);
+}
+
+.ln-tag {
+  flex-shrink: 0;
+  font-family: var(--f-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(244, 239, 232, 0.12);
+  color: var(--sp-text, #F4EFE8);
+}
+.ln-tag.is-acc { background: var(--sp-acc, #0D9488); color: #fff; }
+.ln-tag.is-dark { background: #201E1F; color: var(--paper, #F4EFE8); }
+
+/* progress track: grouped by course, current session highlighted */
+.ln-track {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 10px;
+}
+.ln-track-bar {
+  max-width: 1440px;
+  margin: 4px auto 0;
+  padding: 0 2px 5px;
+  box-sizing: content-box;
+}
+.ln-track-course {
+  flex: 1 1 0;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+.ln-seg {
+  flex: 1 1 0;
+  min-width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(244, 239, 232, 0.16);
+}
+.ln-track-course.is-current .ln-seg { background: rgba(255, 171, 200, 0.34); }
+.ln-seg.is-done { background: rgba(244, 239, 232, 0.62); }
+.ln-track-course.is-current .ln-seg.is-done { background: rgba(255, 171, 200, 0.75); }
+.ln-seg.is-current {
+  height: 10px;
+  background: var(--sp-acc, #0D9488) !important;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.28);
+}
+
+/* ---------- 휴대폰 세로 ---------- */
+@media (max-width: 720px) {
+  #lecture-bar { padding-left: calc(8px + env(safe-area-inset-left, 0px)); padding-right: calc(8px + env(safe-area-inset-right, 0px)); }
+  .ln-row { gap: 6px; }
+  .ln-nav { padding: 0 8px; gap: 4px; min-height: 44px; }
+  .ln-nav-txt small kbd { display: none; }
+  .ln-nav-txt small { font-size: 10px; }
+  .ln-where { align-items: stretch; padding: 2px 2px; }
+  .ln-line { justify-content: flex-start; }
+  .ln-course { font-size: 11px; }
+  .ln-sess { font-size: 12.5px; flex-wrap: wrap; row-gap: 3px; white-space: normal; }
+  .ln-sess .ln-sess-title { order: 5; flex-basis: 100%; white-space: nowrap; }
+}
+
+@media (pointer: coarse) {
+  #lecture-bar kbd, .ln-end-keys { display: none; }
+}
+
+/* ---------- 가로(겹침) 모드: 무대는 화면을 꽉 채우고, 막대는 아래 컨트롤 바로 위에 함께 떴다 숨어요 ----------
+   위쪽에 두면 슬라이드 제목을 가려서, 원래 컨트롤이 있던 아래쪽에 한 줄로 붙여요. */
+body.is-overlay #lecture-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: var(--ln-dock-h, 45px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px calc(12px + env(safe-area-inset-right, 0px)) 3px calc(12px + env(safe-area-inset-left, 0px));
+  background: rgba(20, 19, 22, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 0;
+  border-top: 1px solid rgba(244, 239, 232, 0.10);
+}
+body.is-overlay.dock-hidden #lecture-bar {
+  opacity: 0;
+  transform: translateY(calc(100% + var(--ln-dock-h, 45px)));
+  pointer-events: none;
+}
+body.is-overlay .ln-row { display: contents; }
+body.is-overlay .ln-prev { order: 1; }
+body.is-overlay .ln-where { order: 2; }
+body.is-overlay .ln-track-bar { order: 3; }
+body.is-overlay .ln-next { order: 4; }
+body.is-overlay .ln-nav { min-height: 28px; padding: 0 9px; gap: 5px; border-radius: 8px; background: rgba(40, 37, 38, 0.85); }
+body.is-overlay .ln-nav-txt { flex-direction: row; align-items: baseline; gap: 5px; }
+body.is-overlay .ln-nav-txt small { font-size: 10.5px; }
+body.is-overlay .ln-nav-txt small kbd { display: none; }
+body.is-overlay .ln-nav-txt b { font-size: 12px; }
+body.is-overlay .ln-arrow { font-size: 16px; }
+body.is-overlay .ln-where { flex: 1 1 auto; flex-direction: row; justify-content: center; align-items: center; gap: 10px; padding: 0 4px; min-height: 28px; }
+body.is-overlay .ln-course { font-size: 11px; flex-shrink: 0; }
+body.is-overlay .ln-course .ln-name { display: none; }
+body.is-overlay .ln-sess { font-size: 11.5px; min-width: 0; }
+body.is-overlay .ln-scene { font-size: 10.5px; padding: 0 6px; }
+body.is-overlay .ln-track-bar { flex: 0 1 180px; min-width: 80px; margin: 0; padding: 0; height: 8px; }
+body.is-overlay .ln-seg { height: 3px; }
+body.is-overlay .ln-seg.is-current { height: 8px; }
+body.is-overlay #lecture-bar.is-next-ready .ln-next { animation: none; }
+
+/* 막대가 보이는 동안 자막·AI 표기·시작 버튼을 막대 높이만큼 더 올려요 */
+body.is-overlay.has-lecture-bar:not(.dock-hidden) #stage #caps {
+  transform: translateY(calc(-136px - var(--ln-lift, 0px)));
+}
+body.is-overlay.has-lecture-bar:not(.dock-hidden) #stage .ai-tag {
+  transform: translateY(calc(-124px - var(--ln-lift, 0px)));
+}
+body.is-overlay.has-lecture-bar #cover-overlay {
+  padding-bottom: calc(66px + var(--ln-bar-h, 34px));
+}
+
+@media (max-width: 700px) {
+  body.is-overlay .ln-sess .ln-sess-title { display: none; }
+  body.is-overlay .ln-nav-txt small { display: none; }
+}
+
+/* ---------- 마지막 장면 뒤: 다음 강의 안내 ---------- */
+#lecture-end {
+  position: absolute;
+  inset: 0;
+  z-index: 215;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(14, 13, 15, 0.62);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+#lecture-end.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.ln-end-card {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 20px 22px 16px;
+  border-radius: 18px;
+  background: var(--paper, #F4EFE8);
+  color: var(--ink, #201E1F);
+  border: 1.5px solid var(--ink, #201E1F);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  font-family: var(--f-ko);
+  transform: translateY(8px);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#lecture-end.is-open .ln-end-card { transform: none; }
+
+.ln-end-kicker { font-size: 12px; font-weight: 800; color: #2F7A4D; }
+.ln-end-label { margin-top: 12px; font-size: 12px; font-weight: 800; color: #5D5854; letter-spacing: 0.02em; }
+.ln-newcourse { color: #0A7069; }
+.ln-end-title { margin: 4px 0 0; font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; }
+.ln-end-title .ln-tag { font-size: 13px; vertical-align: 3px; }
+.ln-end-sub { margin: 6px 0 0; font-size: 12.5px; color: #5D5854; line-height: 1.45; }
+
+.ln-end-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.ln-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(32, 30, 31, 0.25);
+  background: #fff;
+  color: var(--ink, #201E1F);
+  font-family: var(--f-ko);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ln-btn:hover { border-color: #201E1F; }
+.ln-btn.is-primary { background: var(--sp-acc, #0D9488); border-color: var(--sp-acc, #0D9488); color: #fff; }
+.ln-btn.is-primary:hover { filter: brightness(1.06); }
+.ln-btn.is-ghost { background: transparent; }
+.ln-btn.is-small { min-height: 34px; padding: 0 11px; font-size: 12.5px; }
+.ln-btn.is-disabled { opacity: 0.4; cursor: default; }
+.ln-btn:focus-visible { outline: 2.5px solid var(--sp-acc, #0D9488); outline-offset: 2px; }
+
+.ln-cd { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 12.5px; font-weight: 700; }
+.ln-cd[hidden] { display: none; }
+.ln-cd-bar { flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(32, 30, 31, 0.14); overflow: hidden; }
+.ln-cd-fill { display: block; height: 100%; background: var(--sp-acc, #0D9488); transform-origin: 0 50%; transition: transform 0.2s linear; }
+.ln-cd-txt { white-space: nowrap; }
+
+.ln-end-keys { margin-top: 12px; font-size: 11px; color: #8A837C; }
+#lecture-end .ln-end-keys kbd { color: #5D5854; border-color: rgba(32, 30, 31, 0.25); }
+
+body.is-overlay #lecture-end { padding: 10px; }
+body.is-overlay .ln-end-card { padding: 14px 16px 12px; width: min(520px, 100%); }
+body.is-overlay .ln-end-title { font-size: 17px; }
+body.is-overlay .ln-end-label { margin-top: 6px; }
+body.is-overlay .ln-end-actions { margin-top: 10px; }
+body.is-overlay .ln-btn { min-height: 36px; padding: 0 12px; font-size: 12.5px; }
+body.is-overlay .ln-cd { margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .ln-end-card { padding: 16px 16px 12px; }
+  .ln-end-title { font-size: 18px; }
+  .ln-end-actions .ln-btn.is-primary { flex-basis: 100%; }
+}
+
+/* 이어 듣기로 들어왔을 때 시작 버튼 강조 */
+#btn-start.ln-pulse { animation: lnPulse 1.4s ease-in-out infinite; }
+
+/* ---------- 강의 목록 패널 ---------- */
+.ln-toc-card {
+  border: 1.5px solid var(--ink, #201E1F);
+  box-shadow: 0 6px 14px rgba(32, 30, 31, 0.10);
+  border-radius: 14px;
+  background: #fff;
+  padding: 11px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.ln-toc-k { font-size: 11px; font-weight: 800; color: #0A7069; letter-spacing: 0.04em; }
+.ln-toc-row { display: flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+.ln-toc-row b { font-weight: 800; }
+.ln-toc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.ln-toc-scene { font-weight: 800; color: #0A7069; }
+.ln-toc-done { margin-left: auto; color: #5D5854; font-weight: 700; }
+.ln-toc-nav { display: flex; justify-content: space-between; gap: 6px; }
+.ln-toc-nav .ln-btn { flex: 1 1 0; }
+.ln-track-toc { height: 10px; margin: 2px 0 2px; }
+.ln-track-toc .ln-seg { background: rgba(32, 30, 31, 0.14); }
+.ln-track-toc .ln-track-course.is-current .ln-seg { background: rgba(13, 148, 136, 0.28); }
+.ln-track-toc .ln-seg.is-done { background: rgba(32, 30, 31, 0.55); }
+.ln-track-toc .ln-track-course.is-current .ln-seg.is-done { background: rgba(13, 148, 136, 0.6); }
+
+.toc-course.ln-is-current-course {
+  border-color: var(--acc, #0D9488);
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+}
+.toc-course.ln-is-current-course > .toc-course-sum { background: rgba(13, 148, 136, 0.08); }
+.ln-course-meta { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 8px; flex-shrink: 0; }
+.ln-course-now { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--acc, #0D9488); padding: 1px 6px; border-radius: 999px; }
+.ln-course-cnt { font-family: var(--f-mono, monospace); font-size: 10.5px; font-weight: 700; color: #5D5854; }
+.toc-session.is-current {
+  background: rgba(13, 148, 136, 0.16) !important;
+  box-shadow: inset 4px 0 0 var(--acc, #0D9488) !important;
+}
+
+/* 세로로 넉넉한 화면에선 위치 카드를 목록 위에 붙여 둬요(현재 세션으로 스크롤해도 보이게) */
+@media (min-height: 600px) {
+  .ln-toc-card { position: sticky; top: -12px; z-index: 3; }
+}
+
+/* ---------- extra material (Xnn) ---------- */
+.ln-tag.is-extra { background: #5D9DC5; color: #fff; }
+.toc-course-tag.ln-extras-tag { background: #5D9DC5; color: #fff; }
+.toc-course.ln-extras { border-style: dashed; }
+.toc-course.ln-extras.ln-is-current-course { border-style: solid; }
+
+/* ---------- theme accents (theme.css in each bundle sets --sp-acc, --sp-acc-2, --sp-dock, --sp-surface*) ---------- */
+body { --acc: var(--sp-acc); }
+.ln-tag.is-dark { background: var(--sp-dock); color: #fff; }
+#btn-start { box-shadow: 0 10px 26px color-mix(in srgb, var(--sp-acc) 42%, transparent); }
+#btn-start:hover { box-shadow: 0 14px 30px color-mix(in srgb, var(--sp-acc) 52%, transparent); }
+.dock-count { background: color-mix(in srgb, var(--sp-acc) 18%, transparent); }
+.sp-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--sp-acc) 20%, transparent); border-color: color-mix(in srgb, var(--sp-acc) 75%, transparent); }
+@keyframes spPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sp-acc) 55%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--sp-acc) 0%, transparent); }
+}
+.toc-site-link.is-home { background: color-mix(in srgb, var(--sp-acc) 10%, transparent); border-color: color-mix(in srgb, var(--sp-acc) 45%, transparent); color: var(--sp-acc); }
+a.toc-session:hover { background: color-mix(in srgb, var(--sp-acc) 8%, transparent); }
+.toc-session.is-current { background: color-mix(in srgb, var(--sp-acc) 12%, transparent); }
+.yt-play-badge { background: color-mix(in srgb, var(--sp-acc) 94%, transparent); }
+.panel-dot, #study-sheet .panel-dot, #toc-drawer .panel-dot { background: var(--sp-acc); }

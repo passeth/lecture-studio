@@ -2,14 +2,14 @@
 //   build/<ep>/audio/L01.wav   24 kHz mono PCM16, sentences stitched with short breaths
 //   build/<ep>/audio/L01.json  { characters, character_start_times_seconds, character_end_times_seconds }
 // Adapters (tts/*.mjs) return { pcm: Float32Array @ sr, align? }. When an adapter has no timestamps
-// (say / openai / none) the timing is estimated from where the sound actually is.
+// (say / none) the timing is estimated from where the sound actually is.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensureDir, exists, log, readJSON, warn, writeJSON, writeWav } from '../lib/util.mjs';
 
 export const SR = 24000;
-const ADAPTERS = ['say', 'none', 'elevenlabs', 'openai'];
+const ADAPTERS = ['say', 'none', 'elevenlabs'];
 
 export async function loadAdapter(name) {
   if (!ADAPTERS.includes(name)) throw new Error(`unknown TTS engine "${name}" (choose: ${ADAPTERS.join(', ')})`);

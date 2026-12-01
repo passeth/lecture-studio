@@ -13,7 +13,7 @@ usage: node bin/lecture-studio.mjs <command> [args] [options]
   init <dir>                       new course folder from templates/course
   doctor                           check Node, ffmpeg, Chrome, TTS keys
   build <course> <EP> [opts]       everything for one episode (script → … → slides)
-      --tts say|none|elevenlabs|openai   override course.json tts.engine
+      --tts say|none|elevenlabs     override course.json tts.engine
       --chunks N                    parallel Chrome renders (default: CPU/2, max 6)
       --from <step> --to <step>     run part of the chain
       --force-tts                   re-synthesize even if cached
@@ -93,9 +93,8 @@ async function main() {
     ok(!!which('ffmpeg'), `ffmpeg ${which('ffmpeg') || 'not found (brew install ffmpeg / winget install ffmpeg)'}`);
     ok(!!which('ffprobe'), `ffprobe ${which('ffprobe') || 'not found'}`);
     try { const { findChrome } = await import('../render/cdp.mjs'); ok(true, `Chrome ${findChrome()}`); } catch (e) { ok(false, e.message); }
-    ok(process.platform === 'darwin', `say adapter (macOS only)${process.platform === 'darwin' ? '' : ' — use --tts none / elevenlabs / openai'}`);
+    ok(process.platform === 'darwin', `say adapter (macOS only)${process.platform === 'darwin' ? '' : ' — use --tts none / elevenlabs'}`);
     log(`${process.env.ELEVENLABS_API_KEY ? '✓' : '·'} ELEVENLABS_API_KEY ${process.env.ELEVENLABS_API_KEY ? 'set' : 'not set (optional)'}`);
-    log(`${process.env.OPENAI_API_KEY ? '✓' : '·'} OPENAI_API_KEY ${process.env.OPENAI_API_KEY ? 'set' : 'not set (optional)'}`);
     log(`${process.env.GEMINI_API_KEY ? '✓' : '·'} GEMINI_API_KEY ${process.env.GEMINI_API_KEY ? 'set' : 'not set (optional, images/)'}`);
     return;
   }

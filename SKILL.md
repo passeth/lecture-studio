@@ -1,6 +1,6 @@
 ---
 name: lecture-studio
-description: Turn a public lecture (slides + transcript) into Korean study material — a 15–20 minute narrated explainer video with motion on every scene, a scene-by-scene slide web (voice + motion per scene, position bar, lecture list, notes / video / graded quiz panel) and a session note. Use when someone wants to re-explain a course, talk or lecture series in Korean as videos, slides and notes, or mentions 강의 정리, 설명 영상, 슬라이드 웹, 확인 문제, 한국어 스터디. Zero-dependency Node toolchain (Node 22+, ffmpeg, Chrome); TTS via ElevenLabs, OpenAI, macOS say or none.
+description: Turn a public lecture (slides + transcript) into Korean study material — a 15–20 minute narrated explainer video with motion on every scene, a scene-by-scene slide web (voice + motion per scene, position bar, lecture list, notes / video / graded quiz panel) and a session note. Use when someone wants to re-explain a course, talk or lecture series in Korean as videos, slides and notes, or mentions 강의 정리, 설명 영상, 슬라이드 웹, 확인 문제, 한국어 스터디. Zero-dependency Node toolchain (Node 22+, ffmpeg, Chrome); TTS via ElevenLabs, macOS say or none.
 license: MIT
 ---
 
@@ -57,7 +57,7 @@ $L build <course> <ID> --to stills --tts say     # 원고 → 음성 → 타이�
 #   build/<id>/stills/*.png 를 직접 본다: 겹친 글자, 빈 카드, 늦게 뜨는 요소, 점이 글자를 가림 → 명세 고치고 `stage` 부터
 $L build <course> <ID> --from render --chunks 4  # 렌더(병렬 Chrome) → 오디오 믹스 → mux → QA → 슬라이드
 ```
-- TTS: `--tts elevenlabs`(자연스러운 음성 + 글자 타임스탬프, `ELEVENLABS_API_KEY`, `course.json` 의 `voiceId` — 예시값 `YOUR_VOICE_ID` 를 자기 음성으로), `openai`(`OPENAI_API_KEY`), `say`(macOS 무료 테스트), `none`(무음 + 자막만). 바뀐 장면만 다시 합성된다.
+- TTS: `--tts elevenlabs`(자연스러운 음성 + 글자 타임스탬프, `ELEVENLABS_API_KEY`, `course.json` 의 `voiceId` — 예시값 `YOUR_VOICE_ID` 를 자기 음성으로), `say`(macOS 무료 테스트), `none`(무음 + 자막만). 바뀐 장면만 다시 합성된다.
 - 이미지 생성은 기본 0장. 꼭 필요할 때만 `images/` (Gemini “Nano Banana”, ComfyUI).
 - 여러 컴퓨터: TTS는 한 곳, 렌더는 `pack` → `render-job` → `unpack` (`docs/operations.md`).
 

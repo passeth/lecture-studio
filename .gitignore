@@ -1,0 +1,12 @@
+# generated per course (any depth)
+build/
+out/
+site/
+# a course folder kept at the repo root: never publish source lecture material
+/source/
+# local
+.DS_Store
+node_modules/
+*.log
+.env
+.env.*

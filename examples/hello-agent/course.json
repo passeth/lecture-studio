@@ -1,0 +1,20 @@
+{
+  "id": "hello-agent",
+  "title": "Hello Agent 한국어 스터디",
+  "series": "Hello Agent 스터디",
+  "language": "ko",
+  "theme": "bluegreen",
+  "disclaimer": "lecture-studio 예제 · 새로 쓴 짧은 설명 영상 (원작 강의 없음)",
+  "source": { "name": "lecture-studio", "url": "https://github.com/passeth/lecture-studio" },
+  "tts": {
+    "engine": "say",
+    "say": { "voice": "Yuna", "rate": 190 },
+    "none": { "cps": 6.2 },
+    "elevenlabs": { "voiceId": "YOUR_VOICE_ID", "model": "eleven_multilingual_v2" },
+    "openai": { "model": "gpt-4o-mini-tts", "voice": "alloy", "instructions": "Speak warm, clear Korean at a relaxed teaching pace." }
+  },
+  "captionFix": { "엘엘엠": "LLM", "에이피아이": "API", "천 토큰": "1,000 토큰", "사천 토큰": "4,000 토큰" },
+  "video": { "openingDur": 4.4, "endcardDur": 5.8, "lufs": -14, "bed": true, "sfx": true },
+  "slides": { "storageKey": "hello_agent_completed_v1", "embedVideo": true },
+  "upload": { "hashtags": ["#AI에이전트", "#에이전트루프", "#lecturestudio"], "titleFormat": "{title} | {series} {id}" }
+}

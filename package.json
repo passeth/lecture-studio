@@ -1,0 +1,19 @@
+{
+  "name": "lecture-studio",
+  "version": "0.1.0",
+  "description": "Lecture → Korean explainer video + scene-by-scene slide web + notes & graded quiz. An agent skill (Claude Code, Codex, Antigravity) with a zero-dependency Node toolchain.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "lecture-studio": "bin/lecture-studio.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "example": "node bin/lecture-studio.mjs build examples/hello-agent H01 --tts say",
+    "example:none": "node bin/lecture-studio.mjs build examples/hello-agent H01 --tts none",
+    "serve:example": "node bin/lecture-studio.mjs serve examples/hello-agent",
+    "verify:example": "node bin/lecture-studio.mjs verify-slides examples/hello-agent H01",
+    "doctor": "node bin/lecture-studio.mjs doctor",
+    "check": "node tools/check_public.mjs ."
+  },
+  "repository": { "type": "git", "url": "https://github.com/passeth/lecture-studio.git" },
+  "keywords": ["agent-skill", "claude-code", "codex", "explainer-video", "slides", "tts", "korean", "education"]
+}
